@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVOS Clone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --primary: #ff6600;
+      --success: #28a745;
+      --dark: #222;
+      --light: #f8f8f8;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: white;
+    }
+
+    header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent; /* rangsiz */
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  z-index: 1000;
+}
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+   .hero {
+  padding: 180px 20px 120px; /* yuqoriga bo‘sh joy */
+  text-align: center;
+  background: url('https://yandex-images.clstorage.net/o1v0J0318/f82794BeX/GzCDJbTWAw1TGyjWoD1gyRyZ7jqnFYB9Fwzfv8PvU2lCuMA-mnvmEEiJJ3LZcv52PdUYpIwVVqL7ICwR1Lwf_lYJ2hDV-3oRUw95-okNCPlczN5Pq33JHSfUMk4COvPBn0RRy3dWqiRcjV8X9G9WjmDZPB3ZIWq3xgll3UARLjNbZA9F-BqCUbMHJepMmTwZzGxORvNIYMiL6BLiPq4vrZ_AJUd3-jJ80FHupwQratMAOQShHVEeC9oJJb186U4bSyQXRbSOagnrL72uaLFo-WiQhs6P1IDAb-z62tZumyWTqNkn_1o6tMRdGqOUezb_-J0w7e3N_vsGzS3BoIE2O3_ctz00hhqpN5MhCtDR3GncTI6uI9zg_PdASu7a4qPV--gVS3sWMgzEva4fNHuWyzhBSG1Z5Qbr3nEN_fRNduML3C_J_PZSuXeTRS70FcyZvHSymj-cHOBf6J7iWtYLSQv80dePkm5UaBU2h5Bvmvu8xWT5DXGei0o56Q0gXUIjA9xPEfBS5gmvO6UqLFFARaz8ys53UAyIY5SKomaGv0FzNBHb69rumPzRLiMEt7anWEEIeZWFugsGwRltnM0Cz5vgu9V8Nhp1K1O1fpSFBJncRO4iE6w4XEOkRkbiWlsVZ3xlRytugoiAtVqjFOMSQ2wRBAX17QL7sg31DaTpcve77J9lENLKfXNT4bJ4rZQBMFje1ot4GGhX5NLSti4Lub-40TN3Iu4gQPGqh7Q_sscwtQRxYX3O606tjQUUvfIbN0SvRYg6ahUvU8neLAEM4bg8xprrTBx0j0yuUsKOS0UfMFWznxr-2ECdAiukhwYj5GFUsZ0RUp8mcYlFvOn6o8_YX1GQTm6xr5_t_lz1fOFATJK2t3ickKtoZo4yAsPVE6Dxo0NW4jBU8XYnoFsiO9iZwAnV7Vb7TmGpATydlgerJDvFbDYKcXPHNfronQzBWCSWzhuAZDyD_KaGPvqI') no-repeat center center/cover;
+  padding: 120px 20px;
+  color: white; /* qora matn o‘rniga oq — rasmga ko‘rinadi */
+}
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero button {
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .menu-section {
+      padding: 40px 5%;
+    }
+
+    .menu-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .menu-item h3 {
+      margin: 10px 0;
+    }
+
+    .menu-item button {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    swiper-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #444;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cont {
+      width: 100%;
+      height: 723px;
+      background-color: white;
+    }
+
+    .h1 {
+      position: relative;
+      left: 1000px;
+      top: -571px;
+    }
+
+    .p {
+      position: relative;
+      left: 600px;
+      top: -527px;
+    }
+
+    .p2 {
+      position: relative;
+      left: 600px;
+      top: -527px;
+    }
+
+    .h2 {
+      position: relative;
+      left: 1000px;
+      top: -571px;
+    }
+    .p3 {
+      position: relative;
+      left: 600px;
+      top: -527px;
+    }
+
+    .h3 {
+      position: relative;
+      left: 1000px;
+      top: -571px;
+    }
+    h4 {
+      position: relative;
+      left:472px;
+      top: -194px;
+    }
+    @media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 10px;
+  }
+
+  .hero {
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero button {
+    font-size: 1rem;
+    padding: 12px 25px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cont {
+    height: auto;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .cont img {
+    width: 80%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .h1, .h2, .h3, .p, .p2, .p3, h4 {
+    position: static;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}
+
+/* 576px dan kichik (telefonlar uchun) */
+@media (max-width: 576px) {
+  header {
+    padding: 1rem;
+  }
+
+  nav a {
+    display: block;
+    margin: 8px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero button {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-item img {
+    height: 130px;
+  }
+
+  footer {
+    font-size: 0.85rem;
+    padding: 15px;
+  }
+
+  .cont img {
+    width: 90%;
+  }
+
+  h4 {
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 0 10px;
+    position: static;
+    margin-top: 20px;
+  }}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div><strong>EVOS Clone</strong></div>
+    <nav data-aos="fade-up-left">
+      <a href="#">Bosh sahifa</a>
+      <a href="#menu">Menyu</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
+  <swiper-container data-aos="flip-left" class="mySwiper" pagination="true" pagination-dynamic-bullets="true">
+    <swiper-slide><img src="https://avatars.mds.yandex.net/get-altay/9368060/2a000001890804b1571c8a970d4f60ad3180/orig"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=b114da65ec4457064a5064e020081e7925eeac69-5858998-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=a18e064297f9de297793a8db000f0f42b50de74f-5468312-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=51606ec920e167c6746184ae1c12eb2fd2d8180f-9233495-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=37f2aafce1cd0ab7c28be9ee0e33496010613082-5435041-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=d5cf8a0e523434c5c8341acddaa89d610af37fbd-12500494-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src=https://avatars.mds.yandex.net/i?id=899ff69d13b4dc40d6cf1b462097c48202c72c14-5491961-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=e69b795660b8576658d040926c51fdb40c27a5c6-8873941-images-thumbs&n=13"
+        alt=""></swiper-slide>
+    <swiper-slide><img
+        src="https://avatars.mds.yandex.net/i?id=aafd208e4b02743aea2036bf4f338144-5220420-images-thumbs&n=13"
+        alt=""></swiper-slide>
+  </swiper-container>
+
+
+
+  <section data-aos="zoom-in-up" class="hero">
+
+    <h1>Tez va Mazali Fastfood</h1>
+    <p>Sevimli taomlaringizni bir zumda buyurtma bering!</p>
+    <button>Hozir Buyurtma Bering</button>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <h2>Menyu</h2>
+    <div data-aos="fade-up" data-aos-anchor-placement="top-bottom" class="menu-grid" id="menu-container"></div>
+  </section>
+
+
+  <div class="cont">
+    <img data-aos="flip-right" src="http://admin.evos.uz/uploads/i_Phone_12_Pro_9b6c6457a4.png" alt="">
+    <p  data-aos="flip-down" class="p"> Адрес офиса:</p>
+    <h1  data-aos="flip-down" class="h1">г. Ташкент, 100066, Чиланзарский
+      <br>
+      р-н., тупик Фурката, 175
+    </h1>
+    <p  data-aos="flip-down" class="p2"> Часы работы офиса:</p>
+    <h1  data-aos="flip-down" class="h2">
+
+      9:00 – 18:00
+      Выходные: суббота, воскресенье</h1>
+    <p  data-aos="flip-down" class="p3">Электронная почта:</p>
+    <h1  data-aos="flip-down" class="h3">
+
+      HR – rabota@evos.uz
+      Маркетинг – marketing@evos.uz</h1>
+  </div>
+  <h4  data-aos="flip-down">Вы можете заказать доставку через наш бот: https://t.me/evosdeliverybot.</h4>
+  <footer id="contact">
+    <p>&copy; 2025 EVOS Clone. Barcha huquqlar himoyalangan.</p>
+  </footer>
+  <script>
+    const menuItems = [
+      { id: 1, name: "Lavash Classic", price: 25000, img: "https://avatars.mds.yandex.net/i?id=e6c65afdc88825b84f39798b6ad67563_l-5243975-images-thumbs&n=13" },
+      { id: 2, name: "Cheeseburger", price: 20000, img: "https://avatars.mds.yandex.net/i?id=773ab5a87837d782f38794f3ecf478aa_l-12890380-images-thumbs&n=13" },
+      { id: 3, name: "Pepperoni Pizza", price: 30000, img: "https://avatars.mds.yandex.net/get-shedevrum/15288642/cropped_original_928c710cd9a211efbfedfa1b4b19a71c/orig" },
+      { id: 4, name: "Shourma Max", price: 27000, img: "https://avatars.mds.yandex.net/i?id=94abbfce844af6a4ea318619d97545ba30ee33ca-4012350-images-thumbs&n=13" },
+      { id: 5, name: "Kartoshka Fri", price: 18000, img: "https://avatars.mds.yandex.net/i?id=b5077c6ad61d427869b9a56433aa4b50_l-5905147-images-thumbs&n=13" },
+    ];
+
+    const menuContainer = document.getElementById('menu-container');
+
+    menuItems.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>${item.price.toLocaleString()} so'm</p>
+        <button onclick="addToCart('${item.name}')">Savatchaga qoʻshish</button>
+      `;
+      menuContainer.appendChild(div);
+    });
+
+    function addToCart(itemName) {
+      alert(`Savatchaga qoʻshildi: ${itemName}`);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+
+</html>
